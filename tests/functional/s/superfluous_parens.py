@@ -92,3 +92,14 @@ if Z in ("a", "b"):
     pass
 if Z in ("Version " + "String"):
     pass
+
+# Regression test for #10084: a boolean operator does not make the outer
+# parentheses necessary, unless 'not' or 'in' surrounds them.
+# pylint: disable=comparison-with-itself,condition-evals-to-constant
+if (1 == 1 and 2 == 1):  # [superfluous-parens]  # pylint: disable=comparison-of-constants
+    pass
+if (A is None and A is not None):  # [superfluous-parens]
+    pass
+if not (A == 5 and A != 3):  # parens required by precedence
+    pass
+assert (A == 5 and A != 3)  # [superfluous-parens]

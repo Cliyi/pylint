@@ -1,0 +1,1 @@
+Fix a false negative for ``superfluous-parens`` when a parenthesized boolean expression follows ``if``, ``while`` or ``assert``.

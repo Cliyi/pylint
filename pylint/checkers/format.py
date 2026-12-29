@@ -378,7 +378,10 @@ class FormatChecker(BaseTokenChecker, BaseRawFileChecker):
                     # The empty tuple () is always accepted.
                     if i == start + 2:
                         return
-                    if found_and_or:
+                    # A boolean operator only makes the parentheses necessary when a
+                    # higher-precedence operator surrounds them: 'not' before the
+                    # parenthesis, or 'in' / a comparison right after it (#10084).
+                    if found_and_or and (keyword_token == "not" or tokens[i + 1].string == "in"):
                         return
                     if keyword_token == "in":
                         # Parentheses around a tuple after ``in`` are required, so
